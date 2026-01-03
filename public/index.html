@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel API | Dashboard</title>
+    <!-- Favicon -->
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3009/3009187.png" type="image/png">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+    <!-- Estilos Profesionales -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <header style="text-align: center; margin-bottom: 30px;">
+            <h1 style="color: var(--primary); margin:0;">Hotel API</h1>
+            <p style="color: var(--text-muted); margin-top:5px;">Sistema de Reservas Premium</p>
+        </header>
+
+        <!-- SECCIÓN DE LOGIN -->
+        <div id="auth-section">
+            <h2 class="text-center" style="justify-content: center; border:none;">Bienvenido</h2>
+
+            <div style="max-width: 400px; margin: 0 auto;">
+                <label>Correo Electrónico</label>
+                <input type="email" id="email" placeholder="usuario@ejemplo.com">
+
+                <label>Contraseña</label>
+                <input type="password" id="password" placeholder="••••••••">
+
+                <button id="login-btn" class="btn" style="width: 100%; margin-bottom: 10px;" onclick="login()">Iniciar
+                    Sesión</button>
+                <button class="btn btn-outline" style="width: 100%;" onclick="register()">Crear Cuenta Nueva</button>
+
+                <p id="auth-error" class="msg-error text-center"></p>
+            </div>
+        </div>
+
+        <!-- DASHBOARD (Oculto al inicio) -->
+        <div id="dashboard-section" class="hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="margin:0; border:none;">Panel de Control</h2>
+                <button class="btn btn-danger" onclick="logout()">Cerrar Sesión</button>
+            </div>
+
+            <!-- 1. Hoteles -->
+            <h3>🏨 Hoteles Disponibles</h3>
+            <div id="hotels-list" class="grid">
+                <!-- Se llena con JS -->
+                <p>Cargando hoteles...</p>
+            </div>
+
+            <hr>
+
+            <!-- 2. Formulario -->
+            <div class="card" style="border-top: 4px solid var(--primary);">
+                <h3>📅 Gestionar Reserva</h3>
+
+                <!-- ADMIN ONLY: Selector de Usuario -->
+                <div id="admin-user-container" class="hidden"
+                    style="margin-bottom: 20px; background: #eef2ff; padding: 15px; border-radius: 8px;">
+                    <label style="color: var(--primary);">👤 Reservar para usuario (Admin):</label>
+                    <select id="admin-user-selector">
+                        <option value="">Cargando usuarios...</option>
+                    </select>
+                </div>
+
+                <input type="hidden" id="selected-hotel-id">
+                <p id="selected-hotel-name" style="font-size: 1.1rem; color: var(--primary); margin-bottom: 15px;">
+                    1. Selecciona un hotel arriba
+                </p>
+
+                <label>2. Elige Habitación</label>
+                <div class="rooms" id="room-selector">
+                    <div class="room" onclick="selectRoom(1)">1</div>
+                    <div class="room" onclick="selectRoom(2)">2</div>
+                    <div class="room" onclick="selectRoom(3)">3</div>
+                    <div class="room" onclick="selectRoom(4)">4</div>
+                    <div class="room" onclick="selectRoom(5)">5</div>
+                </div>
+                <!-- Hidden input para guardar valor seleccionado -->
+                <input type="hidden" id="selected-room">
+
+                <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div><label>3. Fecha Entrada</label><input type="date" id="check-in"></div>
+                    <div><label>4. Fecha Salida</label><input type="date" id="check-out"></div>
+                </div>
+
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <button id="action-btn" class="btn" onclick="createReservation()">Reservar ($100/noche)</button>
+                    <button id="cancel-edit-btn" class="btn btn-outline hidden" onclick="resetForm()">Cancelar</button>
+                </div>
+                <p id="res-msg"></p>
+            </div>
+
+            <hr>
+
+            <!-- 3. Tabla Reservas -->
+            <h3 id="reservations-title">📜 Mis Reservas</h3>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th id="th-user" class="hidden">Usuario</th> <!-- ADMIN -->
+                            <th>Hotel</th>
+                            <th>Habitación</th>
+                            <th>Entrada</th>
+                            <th>Salida</th>
+                            <th>Precio</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reservations-list">
+                        <!-- Se llena con JS -->
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Carga de Lógica JS -->
+    <script src="js/app.js"></script>
+</body>
+
+</html>

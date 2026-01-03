@@ -1,0 +1,19 @@
+{
+    "name": "clase/hotel-api",
+    "description": "RESTful API for hotel reservations",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "Clase\\HotelApi\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Gian",
+            "email": "giancarlos.sh25@gmail.com"
+        }
+    ],
+    "require": {
+        "firebase/php-jwt": "^7.0"
+    }
+}

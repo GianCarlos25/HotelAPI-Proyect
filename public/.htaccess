@@ -1,0 +1,15 @@
+<IfModule mod_rewrite.c>
+    # Activar el motor de reescritura de URLs de Apache
+    RewriteEngine On
+
+    # CONDICIÓN 1: Si lo que pide el usuario NO es un archivo real (!-f)
+    RewriteCond %{REQUEST_FILENAME} !-f
+
+    # CONDICIÓN 2: Si lo que pide el usuario NO es una carpeta real (!-d)
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # REGLA: Si se cumplen las condiciones anteriores, redirige TODO a index.php
+    # [QSA] = Pasa también los parámetros de la URL (ej: ?id=5)
+    # [L] = Última regla, si esta se cumple, no sigas mirando más.
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
