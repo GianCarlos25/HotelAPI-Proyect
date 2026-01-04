@@ -13,8 +13,6 @@ INSERT INTO hotels (name, location, description) VALUES
 ('Urban City Hotel', 'Madrid', 'En pleno centro de la ciudad, perfecto para negocios.');
 
 -- 3. Reservas (Vinculadas a usuarios y hoteles existentes)
--- Pepito (id=2) reserva Habitación 1 en Gran Hotel (id=1)
 INSERT INTO reservations (user_id, hotel_id, room_number, check_in, check_out, total_price) VALUES 
 (2, 1, 1, '2024-07-01', '2024-07-07', 1200.00),
--- Ana (id=3) reserva Habitación 3 en Hotel Montaña (id=2)
 (3, 2, 3, '2024-02-15', '2024-02-20', 450.00);

@@ -215,6 +215,13 @@ switch (true) {
             exit;
         }
 
+        // VALIDACIÓN DE FECHAS
+        if (strtotime($data['check_out']) <= strtotime($data['check_in'])) {
+            http_response_code(400);
+            echo json_encode(['error' => 'La fecha de salida debe ser posterior a la fecha de entrada']);
+            exit;
+        }
+
         $pdo = db();
 
         // Determinar para quién es la reserva
@@ -302,6 +309,24 @@ switch (true) {
                 http_response_code(403);
                 echo json_encode(['error' => 'No autorizado']);
                 exit;
+            }
+        }
+
+        // VALIDACIÓN DE FECHAS (Si se actualiza alguna)
+        if (isset($data['check_in']) || isset($data['check_out'])) {
+            $stmtInfo = $pdo->prepare("SELECT check_in, check_out FROM reservations WHERE id = ?");
+            $stmtInfo->execute([$id]);
+            $currentRes = $stmtInfo->fetch();
+
+            if ($currentRes) {
+                $newCheckIn = $data['check_in'] ?? $currentRes['check_in'];
+                $newCheckOut = $data['check_out'] ?? $currentRes['check_out'];
+
+                if (strtotime($newCheckOut) <= strtotime($newCheckIn)) {
+                    http_response_code(400);
+                    echo json_encode(['error' => 'La fecha de salida debe ser posterior a la fecha de entrada']);
+                    exit;
+                }
             }
         }
 
